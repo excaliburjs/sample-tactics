@@ -94,7 +94,7 @@ export class Unit extends ex.Actor {
             });
 
             const move = new ex.ActionSequence(this, (ctx) => {
-                ctx.easeTo(currentCell!.pos.sub(this.unitConfig.graphics.offset), 300, ex.EasingFunctions.EaseInOutCubic);
+                ctx.moveTo({ pos: currentCell!.pos.sub(this.unitConfig.graphics.offset), duration: 300, easing: ex.easeInOutCubic });
                 ctx.callMethod(() => {
                     DustParticles.pos = this.pos.add(SCALE.scale(16));
                     DustParticles.emitParticles(5);

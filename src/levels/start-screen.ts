@@ -27,8 +27,8 @@ export class StartScreen extends ex.Scene {
         this.title.scale = SCALE;
         this.title.graphics.use(Title);
         this.title.actions.repeatForever(ctx => {
-            ctx.easeBy(ex.vec(0, -30 * SCALE.y), 1000, ex.EasingFunctions.EaseInOutQuad)
-               .easeBy(ex.vec(0, 30 * SCALE.y), 1000, ex.EasingFunctions.EaseInOutQuad)
+            ctx.moveBy({ offset: ex.vec(0, -30 * SCALE.y), duration: 1000, easing: ex.easeInOutQuad })
+               .moveBy({ offset: ex.vec(0, 30 * SCALE.y), duration: 1000, easing: ex.easeInOutQuad })
         });
 
         this.add(this.title);

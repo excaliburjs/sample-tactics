@@ -80,7 +80,7 @@ export class LevelBase extends ex.Scene {
 
     async showLevelName() {
         const transitionTime = 1500;
-        await this.levelName.actions.easeTo(ex.vec(600, 50), transitionTime, ex.EasingFunctions.EaseInOutCubic).toPromise();
+        await this.levelName.actions.moveTo({ pos: ex.vec(600, 50), duration: transitionTime, easing: ex.easeInOutCubic }).toPromise();
     }
 
     resetAndLoad() {

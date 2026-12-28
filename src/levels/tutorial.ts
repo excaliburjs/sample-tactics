@@ -93,12 +93,12 @@ export class Tutorial extends LevelBase {
 
     async showSkip() {
         const transitionTime = 1200;
-        await this.tutorialDirections.actions.easeTo(this.centerScreen, transitionTime, ex.EasingFunctions.EaseInOutCubic).toPromise();
+        await this.tutorialDirections.actions.moveTo({ pos: this.centerScreen, duration: transitionTime, easing: ex.easeInOutCubic }).toPromise();
     }
 
     async moveToUnit1() {
         const pos = this.board.getCell(0, 0)!.unit!.pos.add(ex.vec(16, 16).scale(SCALE));
-        await this.focus.actions.easeTo(pos, 1000, ex.EasingFunctions.EaseInOutCubic).toPromise();
+        await this.focus.actions.moveTo({ pos, duration: 1000, easing: ex.easeInOutCubic }).toPromise();
     }
 
     async selectUnit1() {
@@ -162,7 +162,7 @@ export class Tutorial extends LevelBase {
 
     async moveToSpider() {
         const pos = this.board.getCell(4, 1)!.pos.add(ex.vec(16, 16).scale(SCALE));
-        await this.focus.actions.easeTo(pos, 1000, ex.EasingFunctions.EaseInOutCubic).toPromise();
+        await this.focus.actions.moveTo({ pos, duration: 1000, easing: ex.easeInOutCubic }).toPromise();
     }
 
     showText(text: string) {
@@ -184,7 +184,7 @@ export class Tutorial extends LevelBase {
         Resources.LevelMusic2.play();
 
         this.camera.strategy.lockToActor(this.focus)
-        this.camera.zoomOverTime(1.25, 1000, ex.EasingFunctions.EaseInOutCubic);
+        this.camera.zoomOverTime(1.25, 1000, ex.easeInOutCubic);
 
         this.selectionManager.showCursor(0, 0);
 
@@ -227,7 +227,7 @@ export class Tutorial extends LevelBase {
         this.hideText();
         await ex.Util.delay(1000);
 
-        this.camera.zoomOverTime(1, 1000, ex.EasingFunctions.EaseInOutCubic);
+        this.camera.zoomOverTime(1, 1000, ex.easeInOutCubic);
 
         this.engine.goToScene('level1');
     }

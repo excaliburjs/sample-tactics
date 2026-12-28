@@ -2,9 +2,9 @@ import * as ex from 'excalibur';
 import ArthurPortrait from '../../res/Arthur.png';
 
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property, query, state } from 'lit/decorators'
-import {styleMap} from 'lit/directives/style-map'
-import {classMap} from 'lit/directives/class-map'
+import { customElement, property, query, state } from 'lit/decorators.js'
+import {styleMap} from 'lit/directives/style-map.js'
+import {classMap} from 'lit/directives/class-map.js'
 
 @customElement('dialog-box')
 export class DialogBox extends LitElement {

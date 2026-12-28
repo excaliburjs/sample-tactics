@@ -9,12 +9,12 @@
   "author": "Erik Onarheim",
   "license": "BSD-2-Clause",
   "dependencies": {
-    "excalibur": "^0.32.0",
-    "lit": "3.1.2"
+    "excalibur": "1.0.1",
+    "lit": "3.3.3"
   },
   "devDependencies": {
     "parcel": "2.16.4",
-    "ts-lit-plugin": "2.0.1",
-    "typescript": "5.3.3"
+    "ts-lit-plugin": "2.0.2",
+    "typescript": "7.1.2"
   }
 }

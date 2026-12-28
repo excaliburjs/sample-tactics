@@ -36,7 +36,7 @@ export class DamageManager {
 
     spawnDamageNumber(pos: ex.Vector, damage: number) {
         const damageNumber = new Damage(pos, damage);
-        damageNumber.actions.easeBy(ex.vec(0, -100), 1000, ex.EasingFunctions.EaseOutCubic).die();
+        damageNumber.actions.moveBy({ offset: ex.vec(0, -100), duration: 1000, easing: ex.easeOutCubic }).die();
         this.scene.add(damageNumber);
     }
 } 

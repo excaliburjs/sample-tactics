@@ -42,7 +42,7 @@ export class Board {
     getUnits() {
         let result: Unit[] = [];
         for (let cell of this.cells) {
-            if (cell.unit && cell.unit.active) {
+            if (cell.unit && cell.unit.isActive) {
                 result.push(cell.unit);
             }
         }

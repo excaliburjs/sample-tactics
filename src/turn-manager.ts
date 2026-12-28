@@ -167,9 +167,9 @@ export class TurnManager {
         await this.turnActor.actions.runAction(
             new ex.ParallelActions([
                 new ex.ActionSequence(this.turnActor, ctx => 
-                    ctx.easeTo(this.centerScreen, transitionTime, ex.EasingFunctions.EaseInOutCubic)
+                    ctx.moveTo({ pos: this.centerScreen, duration: transitionTime, easing: ex.easeInOutCubic })
                        .delay(waitTime)
-                       .easeTo(this.bottomScreen, transitionTime, ex.EasingFunctions.EaseInOutCubic)),
+                       .moveTo({ pos: this.bottomScreen, duration: transitionTime, easing: ex.easeInOutCubic })),
                 new ex.ActionSequence(this.turnActor, ctx => 
                     ctx.fade(1, transitionTime)
                         .delay(waitTime)
@@ -185,7 +185,7 @@ export class TurnManager {
         await this.failure.actions.runAction(
             new ex.ParallelActions([
                 new ex.ActionSequence(this.failure, ctx => 
-                    ctx.easeTo(this.centerScreen, transitionTime, ex.EasingFunctions.EaseInOutCubic)),
+                    ctx.moveTo({ pos: this.centerScreen, duration: transitionTime, easing: ex.easeInOutCubic })),
                 new ex.ActionSequence(this.failure, ctx => 
                     ctx.fade(1, transitionTime))
             ])
@@ -196,7 +196,7 @@ export class TurnManager {
         await this.victory.actions.runAction(
             new ex.ParallelActions([
                 new ex.ActionSequence(this.victory, ctx => 
-                    ctx.easeTo(this.centerScreen, transitionTime, ex.EasingFunctions.EaseInOutCubic)),
+                    ctx.moveTo({ pos: this.centerScreen, duration: transitionTime, easing: ex.easeInOutCubic })),
                 new ex.ActionSequence(this.victory, ctx => 
                     ctx.fade(1, transitionTime))
             ])
@@ -205,7 +205,7 @@ export class TurnManager {
         await this.victoryDirections.actions.runAction(
             new ex.ParallelActions([
                 new ex.ActionSequence(this.victoryDirections, ctx => 
-                    ctx.easeTo(this.centerScreen.add(ex.vec(0, 150)), transitionTime, ex.EasingFunctions.EaseInOutCubic)),
+                    ctx.moveTo({ pos: this.centerScreen.add(ex.vec(0, 150)), duration: transitionTime, easing: ex.easeInOutCubic })),
                 new ex.ActionSequence(this.victoryDirections, ctx => 
                     ctx.fade(1, transitionTime))
             ])
